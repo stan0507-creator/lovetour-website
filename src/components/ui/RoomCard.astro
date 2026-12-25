@@ -1,5 +1,6 @@
 ---
 import type { RoomPageContent } from "../../content/types";
+import LovetourPromoTag from "../LovetourPromoTag.astro";
 import NationalTravelSubsidyTag from "../NationalTravelSubsidyTag.astro";
 import CtaLink from "./CtaLink.astro";
 
@@ -23,6 +24,7 @@ const roomHref = `/rooms/${room.slug}`;
   <div class="room-card-body">
     <div class="room-card-heading-row">
       <p class="room-meta">建議 {room.capacity.standard} 人｜{room.bedSetup}</p>
+      <LovetourPromoTag />
       <NationalTravelSubsidyTag variant="lovetour" />
     </div>
     <h2>{room.name}</h2>

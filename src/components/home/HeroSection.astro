@@ -2,6 +2,7 @@
 import type { MediaAssetContent, SiteProfileContent } from "../../content/types";
 import { OWLNEST_BOOKING_URL } from "../../content/data/booking";
 import type { HeroContract } from "../../design-system/components";
+import LovetourPromoBadge from "../LovetourPromoBadge.astro";
 import NationalTravelSubsidyBadge from "../NationalTravelSubsidyBadge.astro";
 import CtaLink from "../ui/CtaLink.astro";
 
@@ -46,6 +47,7 @@ const hero = {
     )
   }
   <div class="hero-scrim"></div>
+  <LovetourPromoBadge />
   <NationalTravelSubsidyBadge
     variant="lovetour"
     href="#national-travel-subsidy"

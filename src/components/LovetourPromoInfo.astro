@@ -1,0 +1,49 @@
+---
+import { OWLNEST_BOOKING_URL } from "../content/data/booking";
+import "../styles/lovetour-promo.css";
+import CtaLink from "./ui/CtaLink.astro";
+
+// 每間每晚價格，與奧丁丁「老闆挺你8折優惠專案」一致；後台改價時這裡要一起改。
+const prices = [
+  { room: "雙人房", from: true, original: 1500, promo: 1200 },
+  { room: "三人房", from: false, original: 2000, promo: 1600 },
+  { room: "四人房", from: true, original: 2500, promo: 2000 },
+  { room: "VIP 星空四人房", from: false, original: 4200, promo: 3360 },
+];
+const format = (value: number) => value.toLocaleString("en-US");
+---
+
+<section id="lovetour-promo" class="lovetour-promo-info" aria-labelledby="lovetour-promo-title">
+  <div class="lovetour-promo-info__inner">
+    <div>
+      <h2 id="lovetour-promo-title">
+        <span class="lovetour-promo-before">國旅補助到 12/31，<br />接下來老闆挺你，房價 8 折</span>
+        <span class="lovetour-promo-after">國旅補助結束，<br />老闆挺你，房價 8 折</span>
+      </h2>
+      <p>2027/1/4 到 3/31 入住，樂圖房價我們直接打 8 折，春節、228 連假也一樣。不用上網登錄，也不用搶額度，現在就可以訂。</p>
+      <p>線上訂房請選「老闆挺你8折優惠專案」，也可以打電話或加 LINE @tour880 找我們訂。</p>
+      <div class="lovetour-promo-info__actions">
+        <CtaLink label="線上訂 8 折房" href={OWLNEST_BOOKING_URL} target="_blank" rel="noopener noreferrer" tone="accent" size="lg" />
+        <CtaLink label="電話詢問" href="tel:+886905370600" variant="outline" tone="primary" size="lg" />
+      </div>
+    </div>
+    <div>
+      <table>
+        <caption>每間每晚房價（元）</caption>
+        <thead>
+          <tr><th scope="col">房型</th><th scope="col">原價</th><th scope="col">8 折價</th></tr>
+        </thead>
+        <tbody>
+          {prices.map((item) => (
+            <tr>
+              <th scope="row">{item.room}</th>
+              <td><s>{format(item.original)}</s></td>
+              <td><strong>{format(item.promo)}</strong>{item.from && " 起"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="lovetour-promo-info__note">以入住日計算，最後一晚是 3/31。實際房價以訂房確認為準。本優惠由民宿自行提供，非政府補助。</p>
+    </div>
+  </div>
+</section>
